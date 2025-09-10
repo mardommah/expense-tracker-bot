@@ -1,0 +1,20 @@
+version: '3.8'
+
+services:
+  expense-bot:
+    build: .
+    container_name: expense-tracker-bot
+    environment:
+      - TELEGRAM_BOT_TOKEN=${TELEGRAM_BOT_TOKEN}
+      - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - DATABASE_PATH=/app/data/expenses.db
+      - LOG_LEVEL=info
+    volumes:
+      - ./data:/root/data
+      - ./logs:/root/logs
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
